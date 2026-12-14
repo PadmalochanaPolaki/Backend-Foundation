@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -36,6 +37,9 @@ public class Task {
     @Enumerated(EnumType.STRING)
     @Column(name = "task_priority", columnDefinition = "TEXT")
     private Priority taskPriority;
+
+    @Column(name = "due_date")
+    private LocalDate taskDueDate;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

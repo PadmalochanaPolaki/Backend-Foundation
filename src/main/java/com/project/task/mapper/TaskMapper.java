@@ -5,6 +5,7 @@ import com.project.task.dto.TaskResponseDto;
 import com.project.task.entity.Task;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface TaskMapper
@@ -17,4 +18,5 @@ public interface TaskMapper
     Task toEntity(TaskRequestDto dto);
 
     TaskResponseDto toDTO(Task task);
+    void updateEntity(TaskRequestDto dto, @MappingTarget Task task);
 }

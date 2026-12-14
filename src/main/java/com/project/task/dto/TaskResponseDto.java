@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -17,6 +18,7 @@ public class TaskResponseDto {
     private String taskDescription;
     private Priority taskPriority;
     private Status taskStatus;
+    private LocalDate taskDueDate;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }
