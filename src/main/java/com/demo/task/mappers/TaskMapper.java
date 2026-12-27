@@ -15,6 +15,7 @@ public interface TaskMapper extends BaseMapper<Task, TaskResponseDTO> {
     @Mapping(target = "updatedAt", ignore = true)
     Task toEntity(TaskRequestDTO dto);
 
+    @Mapping(source = "taskId", target = "taskRid")
     TaskResponseDTO toDTO(Task task);
 
 }
