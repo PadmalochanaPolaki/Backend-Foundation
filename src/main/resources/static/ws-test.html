@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task WebSocket Test</title>
+    <style>
+        body { font: 16px system-ui, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; color: #172033; }
+        header { border-bottom: 1px solid #ddd; padding-bottom: 16px; }
+        #status { font-weight: 600; }
+        li { padding: 10px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+        button { padding: 8px 12px; cursor: pointer; }
+        code { background: #f1f4f8; padding: 2px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Live task events</h1>
+    <p id="status" role="status">Connecting…</p>
+    <p>Subscribed destination: <code>/topic/tasks</code></p>
+    <p>Open this page in two tabs. Create, update, or delete a task using Postman.</p>
+</header>
+<p><button id="clear">Clear events</button></p>
+<ul id="events" aria-live="polite"></ul>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.2.0/bundles/stomp.umd.min.js"></script>
+<script>
+    const status = document.getElementById("status");
+    const events = document.getElementById("events");
+    document.getElementById("clear").onclick = () => events.replaceChildren();
+
+    if (typeof StompJs === "undefined") {
+        status.textContent = "STOMP library failed to load. Check your internet connection.";
+    } else {
+        const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+        const endpoint = new URL("ws", location.href);
+        endpoint.protocol = protocol;
+        const client = new StompJs.Client({
+            brokerURL: endpoint.href,
+            reconnectDelay: 5000,
+            onConnect: () => {
+                client.subscribe("/topic/tasks", message => {
+                    const item = document.createElement("li");
+                    item.textContent = new Date().toLocaleTimeString() + " — " + message.body;
+                    events.prepend(item);
+                });
+                status.textContent = "Connected";
+            },
+            onWebSocketClose: () => {
+                status.textContent = "Disconnected — retrying…";
+            },
+            onStompError: frame => {
+                status.textContent = "STOMP error: " + (frame.headers.message || "Unknown error");
+            }
+        });
+        client.activate();
+    }
+</script>
+</body>
+</html>
